@@ -1,0 +1,36 @@
+# Pinned baseline for the pilot. Every revision is a full commit SHA.
+coco:
+  description: Stock upstream CoCo Validated Pattern (platform owner)
+  repository: https://github.com/validatedpatterns/coco-pattern.git
+  commit: 9ae4c85d51dc6c65b8ce83d2650ae65a14ea7449
+  committed: 2026-12-14
+  clusterGroupChart: 0.9.60
+  trusteeChart: 0.12.0
+  operators: {sandboxed-containers: sandboxed-containers-operator.v1.13.1, trustee: trustee-operator.v1.2.1}
+reference:
+  description: RHOAI Qwen reference (monolithic fork of CoCo)
+  repository: https://github.com/pmatouse/coco-pattern.git
+  commit: 1f6f2b62367feaefc7e341e4f0f33eda5d45d5fc
+  committed: 2026-11-04
+  document: docs/rhoai/install.md
+  # The fork is a single squashed commit with no shared git history; its
+  # docs/rhoai/stock-base.md records the upstream base used for classification.
+  recordedUpstreamBase: 9800bf1f200a0b41545926d56908d524b17c2cb2
+  clusterGroupChart: 0.9.58
+  trusteeChart: 0.10.2 (local adapter charts/hub/rhoai-trustee)
+inferenceAddon:
+  description: Existing add-on branch (earlier storage path; RHOAI preview charts)
+  repository: https://github.com/pmatouse/confidential-inference-pattern.git
+  branch: rhoai-confidential-qwen
+  commit: 383fcbda68ba8c34a079268f02b3d2aca87c3c01
+  statusDocument: c59eddd61d1b910016b95686938a1f8f226e0df8:docs/implementation-status.md
+patternsOperator:
+  description: VP Operator source checked for the single-Pattern admission webhook
+  repository: https://github.com/validatedpatterns/patterns-operator.git
+  commit: d3e0a94384e1d9e032bba6d50565a6fab18dfd6a
+  webhook: api/v1alpha1/pattern_webhook.go#L53-L71
+tools:
+  helm: {version: v3.22.2, linuxAmd64Sha256: ceb5ab7ba9f8e973a79c23fe68b5932dbf4f943cb2de0679aaf54e68794a9ffd}
+  opa: {version: v1.23.3}
+# Installed operator and Argo CD versions are recorded per cluster run by
+# `make preflight ... CAPTURE=1` (report.recorded) and copied into the test record.

@@ -1,0 +1,56 @@
+# CoCo site configuration for the pilot: AMD SEV-SNP + NVIDIA confidential GPU.
+#
+# OWNER: CoCo platform owner. This file is placed in the CoCo checkout and
+# loaded through the Pattern's extraValueFiles; Inference never applies it.
+# It is kept here as the proposed site input and for local rendering only.
+# It changes only values that stock CoCo exposes: no chart or template edits.
+main:
+  clusterGroupName: baremetal
+global:
+  hardware:
+    profile: amd-snp-gpu
+  coco:
+    # Stock smoke workloads (hello-openshift, kbs-access) stay on the CPU
+    # runtime class; the Inference workload selects kata-cc-nvidia-gpu itself.
+    runtimeClassName: kata-cc
+clusterGroup:
+  subscriptions:
+    # Commented out upstream (mirroring issue); required for GPU profiles.
+    gpu-operator:
+      name: gpu-operator-certified
+      namespace: nvidia-gpu-operator
+      source: certified-operators
+      channel: v26.3
+      installPlanApproval: Manual
+      csv: gpu-operator-certified.v26.3.0
+      annotations:
+        argocd.argoproj.io/sync-wave: "25"
+    intel-tdx-dcap:
+      disabled: true
+  applications:
+    nvidia-gpu:
+      name: nvidia-gpu
+      namespace: nvidia-gpu-operator
+      project: hub
+      path: charts/all/nvidia-gpu
+      annotations:
+        argocd.argoproj.io/sync-wave: "25"
+    baremetal:
+      overrides:
+      - name: tdx.enabled
+        value: 'false'
+    trustee:
+      # Helm replaces lists: this restates the stock overrides for SNP.
+      overrides:
+      - name: global.coco.secured
+        value: "true"
+      - name: kbs.snp.enabled
+        value: "true"
+      - name: kbs.tdx.enabled
+        value: "false"
+      - name: kbs.gpu.enabled
+        value: "true"
+      - name: kbs.baremetal.enabled
+        value: "true"
+      - name: kbs.registryCa.enabled
+        value: "{{ $.Values.global.airgap }}"

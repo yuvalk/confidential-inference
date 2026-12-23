@@ -1,0 +1,78 @@
+diff -ru a/templates/resource-policy.yaml b/templates/resource-policy.yaml
+--- a/templates/resource-policy.yaml	2026-12-23 16:30:40.402712997 +0000
++++ b/templates/resource-policy.yaml	2026-12-23 16:30:55.162787037 +0000
+@@ -19,7 +19,47 @@
+         not executable_failing
+         not configuration_failing
+         not hardware_failing
++{{- if .Values.kbs.resourcePolicy.confidentialGuestBindings }}
++        not bound_resource
++{{- end }}
+     }
++{{- with .Values.kbs.resourcePolicy.confidentialGuestBindings }}
++
++    # Workload-specific resources: released only to the exact approved guest.
++    bindings := {{ toJson . }}
++
++    bound_resource if {
++        object.get(bindings, data["resource-path"][1], null) != null
++    }
++
++    allow if {
++        expected := object.get(bindings, data["resource-path"][1], null)
++        expected != null
++        count(input.submods) > 0
++        not executable_failing
++        not configuration_failing
++        not hardware_failing
++        evidence := input.submods.cpu0["ear.veraison.annotated-evidence"]
++        expected.tee == "snp"
++        evidence.snp.measurement == expected.launchMeasurement
++        evidence.init_data == expected.initData
++        evidence.snp.policy_debug_allowed == false
++        evidence.snp.policy_migrate_ma == false
++        gpu_approved(expected)
++    }
++
++    gpu_approved(expected) if {
++        object.get(expected, "requireGpu", true) == false
++    }
++
++    gpu_approved(expected) if {
++        gpu := input.submods.gpu0["ear.veraison.annotated-evidence"].nvidia
++        gpu["x-nvidia-overall-att-result"] == true
++        gpu.secboot == true
++        gpu.dbgstat == "disabled"
++        gpu.measres == "success"
++    }
++{{- end }}
+ 
+     executable_failing if {
+         some _, submod in input.submods
+diff -ru a/templates/rvps-values-policies.yaml b/templates/rvps-values-policies.yaml
+--- a/templates/rvps-values-policies.yaml	2026-12-23 16:30:40.402728138 +0000
++++ b/templates/rvps-values-policies.yaml	2026-12-23 16:30:55.162846228 +0000
+@@ -30,7 +30,7 @@
+           {{`{{- $rawHashPadded := printf "%s00000000000000000000000000000000" $rawHash -}}`}}
+           {{`{{- $debugRawHashPadded := printf "%s00000000000000000000000000000000" $debugRawHash -}}`}}
+           {{`{{- $referenceValues := dict -}}`}}
+-          {{`{{- $entry := dict "version" "0.1.0" "name" "init_data" "expiration" "2027-12-12T00:00:00Z" "value" (list $pcr8Hash $debugPcr8Hash $rawHash $debugRawHash $rawHashPadded $debugRawHashPadded) -}}`}}
++          {{`{{- $entry := dict "version" "0.1.0" "name" "init_data" "expiration" "2027-12-12T00:00:00Z" "value" (list $pcr8Hash $debugPcr8Hash $rawHash $debugRawHash $rawHashPadded $debugRawHashPadded`}}{{ range $_, $b := .Values.kbs.resourcePolicy.confidentialGuestBindings }} {{ $b.initData | quote }}{{ end }}{{`) -}}`}}
+           {{`{{- $referenceValues = set $referenceValues "init_data" (toJson $entry | base64enc | replace "+" "-" | replace "/" "_") -}}`}}
+           {{`{{- $e := dict "version" "0.1.0" "name" "snp_pcr08" "expiration" "2027-12-12T00:00:00Z" "value" (list $pcr8Hash $debugPcr8Hash) -}}`}}
+           {{`{{- $referenceValues = set $referenceValues "snp_pcr08" (toJson $e | base64enc | replace "+" "-" | replace "/" "_") -}}`}}
+diff -ru a/values.yaml b/values.yaml
+--- a/values.yaml	2026-12-23 16:30:40.402339938 +0000
++++ b/values.yaml	2026-12-23 16:30:55.162712947 +0000
+@@ -184,6 +184,11 @@
+     # Note: For SNP, hardware enforcement requires TCB reference values
+     # (tcb_bootloader, tcb_microcode, tcb_snp, tcb_tee) in RVPS
+     enforceHardware: true
++    # Optional workload-specific key release. Each entry names a KBS resource
++    # (the second path element, e.g. default/<name>/<tag>) and the exact guest
++    # identity allowed to receive it. Empty (default) keeps current behaviour.
++    #   <resource>: {tee: snp, launchMeasurement: <sha384 hex>, initData: <sha256 hex>, requireGpu: true}
++    confidentialGuestBindings: {}
+ 
+ # Attestation token certificate configuration
+ # Used when secretStore.backend is "none" (cert-manager generates certs)
