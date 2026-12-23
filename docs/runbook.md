@@ -10,7 +10,7 @@ The procedure has not been run on a cluster yet. See `test-plan.md` for the stat
 ## 0. Workstation
 
 ```bash
-git clone https://github.com/yuvalk/coco-inference-vp.git && cd coco-inference-vp
+git clone https://github.com/yuvalk/confidential-inference.git && cd confidential-inference
 python3 -m pip install -r requirements.txt   # PyYAML, osc-veritas (reference.sh only)
 # Helm 3 (v3.22.2 is pinned in baseline/pins.yaml; Helm 4 is refused) and OPA v1.23.3
 export HELM=/path/to/helm3 OPA=/path/to/opa

@@ -4,7 +4,7 @@ Two deployments share one OpenShift cluster:
 
 | | CoCo (platform) | Inference (this repository) |
 |---|---|---|
-| Source | `validatedpatterns/coco-pattern` at a pinned commit (`baseline/pins.yaml`) | `coco-inference-vp` at a pinned commit |
+| Source | `validatedpatterns/coco-pattern` at a pinned commit (`baseline/pins.yaml`) | `yuvalk/confidential-inference` at a pinned commit |
 | Delivered by | The VP Operator `Pattern` (one per cluster; the admission webhook rejects a second Pattern) | One Argo CD `Application` + `AppProject`, started manually after the readiness check |
 | Argo CD | The ClusterGroup Application `<pattern>-<clusterGroup>` and its children in `vp-gitops` | `coco-inference` in the same Argo CD instance, restricted by its own AppProject |
 | Versioning | The Pattern `gitSpec.targetRevision` | The Application `targetRevision` (`make set-revision`) |

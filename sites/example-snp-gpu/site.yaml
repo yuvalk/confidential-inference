@@ -13,7 +13,7 @@ argocd:
   application: coco-inference
   project: coco-inference
 source:
-  repoURL: https://github.com/yuvalk/coco-inference-vp.git
+  repoURL: https://github.com/yuvalk/confidential-inference.git
   # Pin to a full commit SHA or an immutable tag. Branch names are refused by
   # scripts/lifecycle.py unless --allow-branch is given (development only).
   targetRevision: REPLACE_WITH_COMMIT_SHA
