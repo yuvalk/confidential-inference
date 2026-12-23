@@ -1,3 +1,7 @@
+enabled: false
+namespace: rhoai-model-publisher
+# Argo waits for the publish Job and HTTP Deployment to be healthy before wave 40.
+syncWave: "30"
 storageClass: lvms-vg1
 size: 15Gi
 keySecret: model-publisher-key

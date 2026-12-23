@@ -1,9 +1,14 @@
+{{- include "rhoai-serving.validate" . }}
+{{- if and .Values.enabled (eq .Values.mode "managed") }}
 apiVersion: v1
 kind: Namespace
 metadata:
   name: {{ .Values.operator.namespace }}
   annotations:
     argocd.argoproj.io/sync-wave: '-30'
+    {{- with include "rhoai-serving.syncOptions" (list . "") }}
+    argocd.argoproj.io/sync-options: {{ . | quote }}
+    {{- end }}
 ---
 apiVersion: operators.coreos.com/v1
 kind: OperatorGroup
@@ -12,6 +17,9 @@ metadata:
   namespace: {{ .Values.operator.namespace }}
   annotations:
     argocd.argoproj.io/sync-wave: '-20'
+    {{- with include "rhoai-serving.syncOptions" (list . "") }}
+    argocd.argoproj.io/sync-options: {{ . | quote }}
+    {{- end }}
 spec: {}
 ---
 apiVersion: operators.coreos.com/v1alpha1
@@ -23,6 +31,9 @@ metadata:
     # The approval hook runs in the SAME wave: a manual Subscription may remain
     # Progressing until its InstallPlan is approved.
     argocd.argoproj.io/sync-wave: '0'
+    {{- with include "rhoai-serving.syncOptions" (list . "") }}
+    argocd.argoproj.io/sync-options: {{ . | quote }}
+    {{- end }}
 spec:
   channel: {{ .Values.operator.channel }}
   installPlanApproval: Manual
@@ -30,3 +41,4 @@ spec:
   source: {{ .Values.operator.catalog }}
   sourceNamespace: {{ .Values.operator.catalogNamespace }}
   startingCSV: {{ .Values.operator.csv }}
+{{- end }}

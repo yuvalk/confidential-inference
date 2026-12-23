@@ -1,7 +1,12 @@
+{{- if .Values.enabled }}
 apiVersion: serving.kserve.io/v1alpha2
 kind: LLMInferenceServiceConfig
 metadata:
-  namespace: {{ .Release.Namespace }}
+  annotations:
+    argocd.argoproj.io/sync-wave: {{ .Values.syncWave | quote }}
+    # The RHOAI CRDs may be created earlier in the same sync.
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+  namespace: {{ .Values.namespace }}
   name: coco-encrypted-storage
 spec:
   model: {uri: ""}
@@ -189,8 +194,11 @@ apiVersion: serving.kserve.io/v1alpha2
 kind: LLMInferenceService
 metadata:
   annotations:
+    argocd.argoproj.io/sync-wave: {{ .Values.syncWave | quote }}
+    # The RHOAI CRDs may be created earlier in the same sync.
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
     security.opendatahub.io/enable-auth: "false"
-  namespace: {{ .Release.Namespace }}
+  namespace: {{ .Values.namespace }}
   name: {{ .Values.name }}
 spec:
   replicas: {{ .Values.replicas }}
@@ -214,3 +222,4 @@ spec:
     io.katacontainers.config.hypervisor.kernel_params: ""
     io.katacontainers.config.runtime.create_container_timeout: "900"
     io.katacontainers.config.hypervisor.cc_init_data: {{ required "Provide measured guest.initdata" .Values.guest.initdata | quote }}
+{{- end }}

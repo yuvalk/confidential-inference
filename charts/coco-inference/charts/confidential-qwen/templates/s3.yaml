@@ -1,3 +1,4 @@
+{{- if .Values.enabled }}
 {{- if not (has .Values.distribution.backend (list "http" "s3")) }}
 {{- fail "distribution.backend must be http or s3" }}
 {{- end }}
@@ -9,7 +10,7 @@ apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
   name: model-s3-reader
-  namespace: {{ .Release.Namespace }}
+  namespace: {{ .Values.namespace }}
   annotations:
     argocd.argoproj.io/sync-wave: "-1"
 spec:
@@ -29,9 +30,12 @@ spec:
 apiVersion: v1
 kind: ConfigMap
 metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: {{ .Values.syncWave | quote }}
   name: {{ .Values.name }}-s3-ca
-  namespace: {{ .Release.Namespace }}
+  namespace: {{ .Values.namespace }}
 data:
   ca.crt: {{ .Values.distribution.s3.caBundle | toJson }}
+{{- end }}
 {{- end }}
 {{- end }}

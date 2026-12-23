@@ -1,8 +1,11 @@
+{{- if .Values.enabled }}
 apiVersion: v1
 kind: ConfigMap
 metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: {{ .Values.syncWave | quote }}
   name: model-publisher
-  namespace: {{ .Release.Namespace }}
+  namespace: {{ .Values.namespace }}
 data:
 {{ (.Files.Glob "files/*").AsConfig | indent 2 }}
 {{- if eq .Values.distribution.backend "http" }}
@@ -11,8 +14,9 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: encrypted-model
-  namespace: {{ .Release.Namespace | quote }}
+  namespace: {{ .Values.namespace | quote }}
   annotations:
+    argocd.argoproj.io/sync-wave: {{ .Values.syncWave | quote }}
     helm.sh/resource-policy: keep
     argocd.argoproj.io/sync-options: Prune=false,Delete=false
 spec:
@@ -28,8 +32,10 @@ spec:
 apiVersion: batch/v1
 kind: Job
 metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: {{ .Values.syncWave | quote }}
   name: {{ if eq .Values.distribution.backend "s3" }}publish-qwen-{{ .Values.distribution.s3.uri | sha256sum | trunc 12 }}{{ else }}publish-qwen{{ end }}
-  namespace: {{ .Release.Namespace | quote }}
+  namespace: {{ .Values.namespace | quote }}
 spec:
   backoffLimit: 1
   template:
@@ -119,8 +125,10 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: {{ .Values.syncWave | quote }}
   name: encrypted-model
-  namespace: {{ .Release.Namespace | quote }}
+  namespace: {{ .Values.namespace | quote }}
 spec:
   replicas: 1
   selector:
@@ -170,12 +178,15 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: {{ .Values.syncWave | quote }}
   name: encrypted-model
-  namespace: {{ .Release.Namespace | quote }}
+  namespace: {{ .Values.namespace | quote }}
 spec:
   selector:
     app: encrypted-model
   ports:
   - port: 8080
     targetPort: 8080
+{{- end }}
 {{- end }}

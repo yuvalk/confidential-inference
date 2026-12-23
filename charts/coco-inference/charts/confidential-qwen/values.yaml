@@ -1,3 +1,8 @@
+# Disabled until the measured identity and initializer digest are prepared.
+enabled: false
+namespace: rhoai-confidential-qwen
+# After the RHOAI readiness hook (wave 20) and model publisher (wave 30).
+syncWave: "40"
 name: qwen
 runtimeClassName: kata-cc-nvidia-gpu
 replicas: 1

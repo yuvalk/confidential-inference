@@ -1,0 +1,29 @@
+# Helm values for charts/coco-inference on this site. Public values only.
+namespaces:
+  workload: rhoai-confidential-qwen
+  publisher: rhoai-model-publisher
+
+rhoai-serving:
+  # managed: install the pinned RHOAI operator (no serving installation exists).
+  # existing: reuse a compatible installation; set by the preflight's advice.
+  mode: managed
+  checkNamespace: rhoai-confidential-qwen
+
+model-publisher:
+  enabled: true
+  namespace: rhoai-model-publisher
+  storageClass: lvms-vg1
+  # Set to true after scripts/prepare/publish-key.sh has created the
+  # publisher's private key Secret from private state.
+  publish: false
+
+confidential-qwen:
+  # Enable only after scripts/prepare/measure.sh has produced the generated
+  # values file below and the CoCo owner has published the Trustee binding.
+  enabled: false
+  namespace: rhoai-confidential-qwen
+  runtimeClassName: kata-cc-nvidia-gpu
+  storage:
+    className: lvms-vg1
+  model:
+    uri: http://encrypted-model.rhoai-model-publisher.svc:8080/qwen.tar

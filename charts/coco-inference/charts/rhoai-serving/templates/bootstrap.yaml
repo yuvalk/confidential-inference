@@ -1,16 +1,23 @@
+{{- if .Values.enabled }}
+{{- $managed := eq .Values.mode "managed" }}
+{{- /* Managed mode runs its hooks next to the operator it installs. Existing
+       mode never writes into the existing serving owner's namespace. */}}
+{{- $namespace := ternary .Values.operator.namespace .Values.checkNamespace $managed }}
+{{- $name := "coco-inference-rhoai-dependency" }}
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: rhoai-dependency
-  namespace: {{ .Values.operator.namespace }}
+  name: {{ $name }}
+  namespace: {{ $namespace }}
   annotations:
     argocd.argoproj.io/sync-wave: '-10'
+{{- if $managed }}
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
-  name: rhoai-dependency
-  namespace: {{ .Values.operator.namespace }}
+  name: {{ $name }}
+  namespace: {{ $namespace }}
   annotations:
     argocd.argoproj.io/sync-wave: '-10'
 rules:
@@ -29,23 +36,24 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  name: rhoai-dependency
-  namespace: {{ .Values.operator.namespace }}
+  name: {{ $name }}
+  namespace: {{ $namespace }}
   annotations:
     argocd.argoproj.io/sync-wave: '-10'
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
-  name: rhoai-dependency
+  name: {{ $name }}
 subjects:
   - kind: ServiceAccount
-    name: rhoai-dependency
-    namespace: {{ .Values.operator.namespace }}
+    name: {{ $name }}
+    namespace: {{ $namespace }}
+{{- end }}
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: rhoai-dependency
+  name: {{ $name }}
   annotations:
     argocd.argoproj.io/sync-wave: '-10'
 rules:
@@ -58,31 +66,39 @@ rules:
     verbs: [get]
   - apiGroups: [datasciencecluster.opendatahub.io]
     resources: [datascienceclusters]
+    {{- if $managed }}
     resourceNames: [default-dsc]
     verbs: [get]
+    {{- else }}
+    verbs: [get, list]
+  - apiGroups: [operators.coreos.com]
+    resources: [clusterserviceversions]
+    verbs: [list]
+    {{- end }}
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  name: rhoai-dependency
+  name: {{ $name }}
   annotations:
     argocd.argoproj.io/sync-wave: '-10'
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: rhoai-dependency
+  name: {{ $name }}
 subjects:
   - kind: ServiceAccount
-    name: rhoai-dependency
-    namespace: {{ .Values.operator.namespace }}
-{{- range $phase := list "operator" "serving" }}
-{{- if or (eq $phase "operator") $.Values.components.enabled }}
+    name: {{ $name }}
+    namespace: {{ $namespace }}
+{{- $phases := ternary (list "operator" "serving") (list "existing") $managed }}
+{{- range $phase := $phases }}
+{{- if or (ne $phase "serving") $.Values.components.enabled }}
 ---
 apiVersion: batch/v1
 kind: Job
 metadata:
   name: rhoai-dependency-{{ $phase }}
-  namespace: {{ $.Values.operator.namespace }}
+  namespace: {{ $namespace }}
   annotations:
     argocd.argoproj.io/hook: Sync
     argocd.argoproj.io/hook-delete-policy: HookSucceeded,BeforeHookCreation
@@ -91,8 +107,11 @@ spec:
   backoffLimit: 2
   activeDeadlineSeconds: {{ add $.Values.bootstrap.timeoutSeconds 60 }}
   template:
+    metadata:
+      labels:
+        coco.io/skip-initdata: 'true'
     spec:
-      serviceAccountName: rhoai-dependency
+      serviceAccountName: {{ $name }}
       restartPolicy: Never
       securityContext:
         runAsNonRoot: true
@@ -108,6 +127,7 @@ spec:
             - {name: PHASE, value: {{ $phase | quote }}}
             - {name: OPERATOR_NAMESPACE, value: {{ $.Values.operator.namespace | quote }}}
             - {name: EXPECTED_CSV, value: {{ $.Values.operator.csv | quote }}}
+            - {name: ALLOWED_CSVS, value: {{ join "," $.Values.existing.allowedCSVs | quote }}}
             - {name: TIMEOUT_SECONDS, value: {{ $.Values.bootstrap.timeoutSeconds | quote }}}
           securityContext:
             allowPrivilegeEscalation: false
@@ -116,5 +136,6 @@ spec:
           resources:
             requests: {cpu: 10m, memory: 64Mi}
             limits: {cpu: '1', memory: 256Mi}
+{{- end }}
 {{- end }}
 {{- end }}

@@ -1,0 +1,6 @@
+.private/
+output/
+.cache/
+__pycache__/
+sites/.local-check-*/
+sites/site-*/

@@ -1,4 +1,4 @@
-"""Bounded Argo hook for the pinned RHOAI operator and serving APIs."""
+"""Bounded Argo hook: install-and-wait or reuse-and-verify RHOAI serving."""
 import json
 import os
 from pathlib import Path
@@ -101,15 +101,43 @@ def serving_step(api):
     return all(crd_ready(api, name) for name in CRDS)
 
 
+def existing_step(api, allowed):
+    """Reuse a serving installation owned elsewhere; never modify it."""
+    csvs = api.request('/apis/operators.coreos.com/v1alpha1/clusterserviceversions')
+    names = {c['metadata']['name'] for c in (csvs or {}).get('items', [])
+             if c['metadata']['name'].startswith('rhods-operator.')
+             and c.get('status', {}).get('phase') == 'Succeeded'}
+    if not names:
+        return False
+    if not names & allowed:
+        raise RuntimeError(f'Installed RHOAI {sorted(names)} is not in the compatible list {sorted(allowed)}')
+    clusters = api.request('/apis/datasciencecluster.opendatahub.io/v2/datascienceclusters')
+    items = (clusters or {}).get('items', [])
+    if len(items) != 1:
+        raise RuntimeError(f'Expected exactly one DataScienceCluster, found {len(items)}')
+    dsc = items[0]
+    state = dsc.get('spec', {}).get('components', {}).get('kserve', {}).get('managementState')
+    if state != 'Managed':
+        raise RuntimeError(f'Existing DataScienceCluster has KServe {state!r}; it must be Managed by its owner')
+    if not true_condition(dsc, 'Ready'):
+        return False
+    return all(crd_ready(api, name) for name in CRDS)
+
+
 def main():
     api = Kubernetes()
     phase = os.environ['PHASE']
-    if phase not in ('operator', 'serving'):
+    if phase not in ('operator', 'serving', 'existing'):
         raise RuntimeError('Unknown dependency phase')
+    allowed = {x for x in os.environ.get('ALLOWED_CSVS', '').split(',') if x}
     deadline = time.monotonic() + int(os.environ['TIMEOUT_SECONDS'])
     while time.monotonic() < deadline:
-        ready = (operator_step(api, os.environ['OPERATOR_NAMESPACE'], os.environ['EXPECTED_CSV'])
-                 if phase == 'operator' else serving_step(api))
+        if phase == 'operator':
+            ready = operator_step(api, os.environ['OPERATOR_NAMESPACE'], os.environ['EXPECTED_CSV'])
+        elif phase == 'serving':
+            ready = serving_step(api)
+        else:
+            ready = existing_step(api, allowed)
         if ready:
             print('RHOAI_DEPENDENCY_READY:', phase, flush=True)
             return

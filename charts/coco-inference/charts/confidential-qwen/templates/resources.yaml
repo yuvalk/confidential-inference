@@ -1,14 +1,19 @@
+{{- if .Values.enabled }}
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  namespace: {{ .Release.Namespace }}
+  annotations:
+    argocd.argoproj.io/sync-wave: {{ .Values.syncWave | quote }}
+  namespace: {{ .Values.namespace }}
   name: {{ .Values.name }}
 automountServiceAccountToken: false
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  namespace: {{ .Release.Namespace }}
+  annotations:
+    argocd.argoproj.io/sync-wave: {{ .Values.syncWave | quote }}
+  namespace: {{ .Values.namespace }}
   name: {{ .Values.name }}-privileged
 roleRef:
   apiGroup: rbac.authorization.k8s.io
@@ -17,14 +22,15 @@ roleRef:
 subjects:
   - kind: ServiceAccount
     name: {{ .Values.name }}
-    namespace: {{ .Release.Namespace }}
+    namespace: {{ .Values.namespace }}
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  namespace: {{ .Release.Namespace }}
+  namespace: {{ .Values.namespace }}
   name: {{ .Values.storage.claimName }}
   annotations:
+    argocd.argoproj.io/sync-wave: {{ .Values.syncWave | quote }}
     helm.sh/resource-policy: keep
     argocd.argoproj.io/sync-options: Prune=false,Delete=false
 spec:
@@ -38,7 +44,9 @@ spec:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  namespace: {{ .Release.Namespace }}
+  annotations:
+    argocd.argoproj.io/sync-wave: {{ .Values.syncWave | quote }}
+  namespace: {{ .Values.namespace }}
   name: {{ .Values.name }}-scripts
 data:
 {{- range $path, $_ := .Files.Glob "files/*.sh" }}
@@ -49,7 +57,9 @@ data:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  namespace: {{ .Release.Namespace }}
+  annotations:
+    argocd.argoproj.io/sync-wave: {{ .Values.syncWave | quote }}
+  namespace: {{ .Values.namespace }}
   name: {{ .Values.name }}-chat
 data:
   server.py: {{ .Files.Get "files/server.py" | toJson }}
@@ -58,7 +68,9 @@ data:
 apiVersion: v1
 kind: Service
 metadata:
-  namespace: {{ .Release.Namespace }}
+  annotations:
+    argocd.argoproj.io/sync-wave: {{ .Values.syncWave | quote }}
+  namespace: {{ .Values.namespace }}
   name: {{ .Values.name }}-chat
 spec:
   selector:
@@ -71,7 +83,9 @@ spec:
 apiVersion: route.openshift.io/v1
 kind: Route
 metadata:
-  namespace: {{ .Release.Namespace }}
+  annotations:
+    argocd.argoproj.io/sync-wave: {{ .Values.syncWave | quote }}
+  namespace: {{ .Values.namespace }}
   name: {{ .Values.name }}-chat
 spec:
   {{- if .Values.chat.hostname }}
@@ -85,3 +99,4 @@ spec:
   tls:
     termination: passthrough
     insecureEdgeTerminationPolicy: Redirect
+{{- end }}

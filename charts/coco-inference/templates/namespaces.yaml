@@ -1,0 +1,16 @@
+{{- include "coco-inference.validate" . }}
+{{- range $name := list .Values.namespaces.workload .Values.namespaces.publisher }}
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ $name }}
+  labels:
+    app.kubernetes.io/part-of: coco-inference
+  annotations:
+    argocd.argoproj.io/sync-wave: "-50"
+    {{- if $.Values.retainData }}
+    # Retains the encrypted volume, ciphertext archive and publisher key.
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+    {{- end }}
+{{- end }}
