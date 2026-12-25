@@ -14,7 +14,7 @@ distribution:
     endpoint: ""
     region: us-east-1
     caBundle: ""
-    publisherCredentialsSecret: model-s3-publisher
+    publisherCredentialsSecret: model-s3-publisher # notsecret
     publisherVaultPath: secret/data/hub/rhoaiS3Publisher
 secretStore:
   name: vault-backend
