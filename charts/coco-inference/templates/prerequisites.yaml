@@ -1,0 +1,101 @@
+{{- if .Values.prerequisites.enabled }}
+{{- $qwen := include "coco-inference.qwen" . | fromJson }}
+{{- $publisher := include "coco-inference.publisher" . | fromJson }}
+{{- $storage := list }}
+{{- if $qwen.enabled }}{{ $storage = append $storage $qwen.storage.className }}{{ end }}
+{{- if and $publisher.enabled (eq $publisher.distribution.backend "http") }}{{ $storage = append $storage $publisher.storageClass }}{{ end }}
+{{- $config := dict
+      "runtimeClass" $qwen.runtimeClassName
+      "storageClasses" ($storage | uniq)
+      "kbsConfig" .Values.prerequisites.kbsConfig
+      "kbsSecretResource" .Values.prerequisites.kbsSecretResource
+      "requireSecretResource" $qwen.enabled }}
+{{- $name := "coco-inference-prerequisites" }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Values.namespaces.workload }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "-45"
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ $name }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "-45"
+rules:
+  # Read-only, name-scoped. No Secret access.
+  - apiGroups: [node.k8s.io]
+    resources: [runtimeclasses]
+    resourceNames: [{{ $qwen.runtimeClassName | quote }}]
+    verbs: [get]
+  {{- if $storage }}
+  - apiGroups: [storage.k8s.io]
+    resources: [storageclasses]
+    resourceNames: {{ $storage | uniq | toJson }}
+    verbs: [get]
+  {{- end }}
+  - apiGroups: [confidentialcontainers.org]
+    resources: [kbsconfigs]
+    resourceNames: [{{ .Values.prerequisites.kbsConfig.name | quote }}]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ $name }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "-45"
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ $name }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ $name }}
+    namespace: {{ .Values.namespaces.workload }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ $name }}
+  namespace: {{ .Values.namespaces.workload }}
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: HookSucceeded,BeforeHookCreation
+    argocd.argoproj.io/sync-wave: "-40"
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: {{ add .Values.prerequisites.timeoutSeconds 60 }}
+  template:
+    metadata:
+      labels:
+        coco.io/skip-initdata: 'true'
+    spec:
+      serviceAccountName: {{ $name }}
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: check
+          image: {{ .Values.prerequisites.image | quote }}
+          command: [python3, -u, -c]
+          args:
+            - |
+{{ .Files.Get "files/prerequisites.py" | indent 14 }}
+          env:
+            - name: PREREQUISITES
+              value: {{ toJson $config | quote }}
+            - name: TIMEOUT_SECONDS
+              value: {{ .Values.prerequisites.timeoutSeconds | quote }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 10m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 128Mi}
+{{- end }}

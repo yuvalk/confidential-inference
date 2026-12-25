@@ -1,0 +1,5 @@
+apiVersion: v2
+name: rhoai-serving
+description: Pinned RHOAI serving dependency, installed or reused, for confidential Qwen
+type: application
+version: 0.3.0

@@ -1,0 +1,12 @@
+# Comparison-only site for the monolithic reference fork (not a deployment).
+# Selects the same hardware profile and HTTP distribution as the split pilot.
+main:
+  clusterGroupName: baremetal
+global:
+  hardware:
+    profile: amd-snp-gpu
+  rhoai:
+    site: sites/pilot-compare
+    storageProvider: external
+  extraValueFiles:
+  - sites/pilot-compare/install.yaml

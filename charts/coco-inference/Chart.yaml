@@ -1,0 +1,17 @@
+apiVersion: v2
+name: coco-inference
+description: >-
+  Confidential Qwen inference on an existing CoCo Validated Pattern installation.
+  Deployed by one separately versioned Argo CD Application; owns RHOAI/KServe
+  integration, model preparation, the serving workload, its storage claims and
+  the chat endpoint. Owns no CoCo platform resource.
+type: application
+version: 0.1.0
+# Subcharts are vendored in charts/ (no repository, nothing to download).
+dependencies:
+  - name: rhoai-serving
+    version: 0.3.0
+  - name: model-publisher
+    version: 0.2.0
+  - name: confidential-qwen
+    version: 0.2.0

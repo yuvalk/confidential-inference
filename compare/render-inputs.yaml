@@ -1,0 +1,13 @@
+# RENDER-ONLY placeholders enabling every Inference component for comparison.
+# Not a measured identity; never deploy these values.
+model-publisher:
+  enabled: true
+  publish: true
+confidential-qwen:
+  enabled: true
+  guest:
+    initdata: RENDER-ONLY-PLACEHOLDER
+  images:
+    initializer: example.invalid/storage-initializer@sha256:0000000000000000000000000000000000000000000000000000000000000000
+  chat:
+    hostname: qwen.apps.example.invalid

@@ -1,0 +1,63 @@
+# Example site profile: public, non-secret inputs only. Copy this directory for
+# a real site. Generated identity (initdata) and keys never belong here; see
+# docs/runbook.md for which values are generated and where private state lives.
+site:
+  name: example-snp-gpu
+  hardwareProfile: amd-snp-gpu
+
+# The separately versioned Inference Application.
+argocd:
+  # auto: discover the Validated Patterns Argo CD namespace (vp-gitops, or the
+  # legacy openshift-gitops) from the installed Pattern's Applications.
+  namespace: auto
+  application: coco-inference
+  project: coco-inference
+source:
+  repoURL: https://github.com/yuvalk/confidential-inference.git
+  # Pin to a full commit SHA or an immutable tag. Branch names are refused by
+  # scripts/lifecycle.py unless --allow-branch is given (development only).
+  targetRevision: REPLACE_WITH_COMMIT_SHA
+  valueFiles:
+    - sites/example-snp-gpu/values.yaml
+
+# Inputs supplied by the CoCo platform owner. The preflight verifies each one.
+coco:
+  # CoCo Argo CD Applications that must be Synced and Healthy first (names as
+  # rendered by the CoCo ClusterGroup; nvidia-gpu is enabled by the CoCo site
+  # configuration for GPU hardware profiles).
+  requiredApplications:
+    - vault
+    - secrets-operator
+    - trustee
+    - storage
+    - baremetal
+    - sandbox
+    - sandbox-policies
+    - nvidia-gpu
+  runtimeClass: kata-cc-nvidia-gpu
+  gpuResource: nvidia.com/pgpu
+  # At least one schedulable node must carry all of these labels and have a
+  # free gpuResource.
+  nodeLabels:
+    feature.node.kubernetes.io/runtime.kata: "true"
+    amd.feature.node.kubernetes.io/snp: "true"
+    nvidia.com/gpu.present: "true"
+  trustee:
+    namespace: trustee-operator-system
+    kbsConfig: kbsconfig
+    kbsRoute: kbs
+    # KBS resource holding model-key, luks-passphrase, tls-cert, tls-key and
+    # registry. Its values are loaded by the CoCo owner from private state.
+    secretResource: rhoai-qwen-secrets
+    # Public reference inputs the measured guest is derived from.
+    initdataConfigMap: {namespace: imperative, name: initdata}
+    firmwareReferenceSecret: firmware-reference-values
+    resourcePolicyConfigMap: resource-policy
+    rvpsConfigMap: rvps-reference-values
+    # Require a workload-specific key-release binding for secretResource in the
+    # Trustee resource policy (platform decision D2). false downgrades the check
+    # to a warning; the stock policy then releases the key to any affirming guest.
+    requireWorkloadBinding: true
+  secretStore:
+    kind: ClusterSecretStore
+    name: vault-backend

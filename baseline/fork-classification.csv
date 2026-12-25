@@ -1,0 +1,156 @@
+path,change,class,disposition,note
+.gitignore,M,inference,replaced: .gitignore,Private state exclusions
+Makefile,M,inference,replaced: Makefile,rhoai-* targets
+README.md,M,inference,replaced: README.md,Fork README additions for the RHOAI flow
+build/storage-initializer/Dockerfile,A,inference,moved: build/storage-initializer,RHOAI initializer derivative (KServe PR 6219)
+build/storage-initializer/README.md,A,inference,moved: build/storage-initializer,RHOAI initializer derivative (KServe PR 6219)
+build/storage-initializer/build.yaml,A,inference,moved: build/storage-initializer,RHOAI initializer derivative (KServe PR 6219)
+build/storage-initializer/jwe_decryptor.py,A,inference,moved: build/storage-initializer,RHOAI initializer derivative (KServe PR 6219)
+build/storage-initializer/provenance.json,A,inference,moved: build/storage-initializer,RHOAI initializer derivative (KServe PR 6219)
+charts/all/nvidia-gpu/templates/cluster-policy.yaml,M,platform,decision D6,CC Manager OPERATOR_NAMESPACE env in the ClusterPolicy
+charts/all/nvidia-gpu/templates/runtime-timeouts.yaml,A,platform,decision D4,CRI-O/kubelet timeouts for large confidential image pulls
+charts/all/nvidia-gpu/values.yaml,M,platform,decision D4,runtimeTimeouts values for the CoCo nvidia-gpu chart
+charts/coco-supported/rhoai-confidential-qwen/Chart.yaml,A,inference,moved: charts/coco-inference/charts/confidential-qwen,Confidential Qwen serving workload and chat endpoint
+charts/coco-supported/rhoai-confidential-qwen/files/chat.sh,A,inference,moved: charts/coco-inference/charts/confidential-qwen,Confidential Qwen serving workload and chat endpoint
+charts/coco-supported/rhoai-confidential-qwen/files/format.sh,A,inference,moved: charts/coco-inference/charts/confidential-qwen,Confidential Qwen serving workload and chat endpoint
+charts/coco-supported/rhoai-confidential-qwen/files/index.html,A,inference,moved: charts/coco-inference/charts/confidential-qwen,Confidential Qwen serving workload and chat endpoint
+charts/coco-supported/rhoai-confidential-qwen/files/initialize.sh,A,inference,moved: charts/coco-inference/charts/confidential-qwen,Confidential Qwen serving workload and chat endpoint
+charts/coco-supported/rhoai-confidential-qwen/files/link.sh,A,inference,moved: charts/coco-inference/charts/confidential-qwen,Confidential Qwen serving workload and chat endpoint
+charts/coco-supported/rhoai-confidential-qwen/files/model.sha256,A,inference,moved: charts/coco-inference/charts/confidential-qwen,Confidential Qwen serving workload and chat endpoint
+charts/coco-supported/rhoai-confidential-qwen/files/server.py,A,inference,moved: charts/coco-inference/charts/confidential-qwen,Confidential Qwen serving workload and chat endpoint
+charts/coco-supported/rhoai-confidential-qwen/files/vllm.sh,A,inference,moved: charts/coco-inference/charts/confidential-qwen,Confidential Qwen serving workload and chat endpoint
+charts/coco-supported/rhoai-confidential-qwen/templates/_helpers.tpl,A,inference,moved: charts/coco-inference/charts/confidential-qwen,Confidential Qwen serving workload and chat endpoint
+charts/coco-supported/rhoai-confidential-qwen/templates/resources.yaml,A,inference,moved: charts/coco-inference/charts/confidential-qwen,Confidential Qwen serving workload and chat endpoint
+charts/coco-supported/rhoai-confidential-qwen/templates/s3.yaml,A,inference,moved: charts/coco-inference/charts/confidential-qwen,Confidential Qwen serving workload and chat endpoint
+charts/coco-supported/rhoai-confidential-qwen/templates/serving.yaml,A,inference,moved: charts/coco-inference/charts/confidential-qwen,Confidential Qwen serving workload and chat endpoint
+charts/coco-supported/rhoai-confidential-qwen/values.yaml,A,inference,moved: charts/coco-inference/charts/confidential-qwen,Confidential Qwen serving workload and chat endpoint
+charts/hub/internal-registry/Chart.yaml,A,platform,decision D5,Enables cluster image registry storage for the in-cluster initializer build
+charts/hub/internal-registry/templates/registry.yaml,A,platform,decision D5,Enables cluster image registry storage for the in-cluster initializer build
+charts/hub/internal-registry/values.yaml,A,platform,decision D5,Enables cluster image registry storage for the in-cluster initializer build
+charts/hub/rhoai-model-publisher/Chart.yaml,A,inference,moved: charts/coco-inference/charts/model-publisher,Trusted JWE publisher and ciphertext HTTP service
+charts/hub/rhoai-model-publisher/files/LICENSE,A,inference,moved: charts/coco-inference/charts/model-publisher,Trusted JWE publisher and ciphertext HTTP service
+charts/hub/rhoai-model-publisher/files/encrypt_model.py,A,inference,moved: charts/coco-inference/charts/model-publisher,Trusted JWE publisher and ciphertext HTTP service
+charts/hub/rhoai-model-publisher/files/model.sha256,A,inference,moved: charts/coco-inference/charts/model-publisher,Trusted JWE publisher and ciphertext HTTP service
+charts/hub/rhoai-model-publisher/files/publish.sh,A,inference,moved: charts/coco-inference/charts/model-publisher,Trusted JWE publisher and ciphertext HTTP service
+charts/hub/rhoai-model-publisher/files/upload_s3.py,A,inference,moved: charts/coco-inference/charts/model-publisher,Trusted JWE publisher and ciphertext HTTP service
+charts/hub/rhoai-model-publisher/templates/resources.yaml,A,inference,moved: charts/coco-inference/charts/model-publisher,Trusted JWE publisher and ciphertext HTTP service
+charts/hub/rhoai-model-publisher/templates/s3.yaml,A,inference,moved: charts/coco-inference/charts/model-publisher,Trusted JWE publisher and ciphertext HTTP service
+charts/hub/rhoai-model-publisher/values.yaml,A,inference,moved: charts/coco-inference/charts/model-publisher,Trusted JWE publisher and ciphertext HTTP service
+charts/hub/rhoai-object-storage/Chart.yaml,A,platform,deferred,ODF MCG object storage for S3 distribution; pilot uses HTTP
+charts/hub/rhoai-object-storage/files/bucket_policy.py,A,platform,deferred,ODF MCG object storage for S3 distribution; pilot uses HTTP
+charts/hub/rhoai-object-storage/templates/policy.yaml,A,platform,deferred,ODF MCG object storage for S3 distribution; pilot uses HTTP
+charts/hub/rhoai-object-storage/templates/storage.yaml,A,platform,deferred,ODF MCG object storage for S3 distribution; pilot uses HTTP
+charts/hub/rhoai-object-storage/values.yaml,A,platform,deferred,ODF MCG object storage for S3 distribution; pilot uses HTTP
+charts/hub/rhoai-platform/Chart.yaml,A,inference,moved: charts/coco-inference/charts/rhoai-serving,"RHOAI operator, DSC and readiness hooks; adds existing mode"
+charts/hub/rhoai-platform/files/bootstrap.py,A,inference,moved: charts/coco-inference/charts/rhoai-serving,"RHOAI operator, DSC and readiness hooks; adds existing mode"
+charts/hub/rhoai-platform/templates/bootstrap.yaml,A,inference,moved: charts/coco-inference/charts/rhoai-serving,"RHOAI operator, DSC and readiness hooks; adds existing mode"
+charts/hub/rhoai-platform/templates/components.yaml,A,inference,moved: charts/coco-inference/charts/rhoai-serving,"RHOAI operator, DSC and readiness hooks; adds existing mode"
+charts/hub/rhoai-platform/templates/operator.yaml,A,inference,moved: charts/coco-inference/charts/rhoai-serving,"RHOAI operator, DSC and readiness hooks; adds existing mode"
+charts/hub/rhoai-platform/values.yaml,A,inference,moved: charts/coco-inference/charts/rhoai-serving,"RHOAI operator, DSC and readiness hooks; adds existing mode"
+charts/hub/rhoai-trustee/Chart.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/LICENSE,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/UPSTREAM.md,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/files/resource-policy.rego,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/attestation-certificate.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/attestation-issuer.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/attestation-policy.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/attestation-status-eso.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/certificate.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/cosign-eso.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/dynamic-eso.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/firmware-refvals-eso.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/issuer.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/kbs-auth-dummy-secret.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/kbs-config-map.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/kbs-route.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/kbs.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/pcrs-eso.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/pull-secret-credential-policy.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/push-secret.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/reference-values.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/registry-ca-eso.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/resource-policy.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/rvps-values-policies.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/sealed-secrets-signing-eso.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/securityPolicy-eso.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/snp-vcek-eso.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/tdx-collateral-eso.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/tls-cert-eso.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/templates/tls-key-eso.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/rhoai-trustee/values.yaml,A,platform,decision D1/D2/D3,Fork-local Trustee chart adapter (0.10.2 + 3 templates). Not imported; smallest upstream change proposed in platform-requests/
+charts/hub/storage/templates/lvmcluster.yaml,M,platform,site value (D7),LVMS deviceSelector support for selecting the site disk
+docs/dell-tdx-configuration.md,D,site,not imported,Server-specific firmware guide removed by the fork
+docs/rhoai/end-to-end.md,A,inference,reference documentation,RHOAI flow documentation; runbook rewritten for the split
+docs/rhoai/install.md,A,inference,reference documentation,RHOAI flow documentation; runbook rewritten for the split
+docs/rhoai/integration-boundary.md,A,inference,reference documentation,RHOAI flow documentation; runbook rewritten for the split
+docs/rhoai/s3.md,A,inference,reference documentation,RHOAI flow documentation; runbook rewritten for the split
+docs/rhoai/source-lock.json,A,inference,reference documentation,RHOAI flow documentation; runbook rewritten for the split
+docs/rhoai/stock-base.md,A,inference,reference documentation,RHOAI flow documentation; runbook rewritten for the split
+docs/tdx-hardware-prerequisites.md,A,site,not imported,TDX hardware prerequisites (other hardware deferred)
+overrides/values-rhoai-amd-snp-gpu.yaml,A,site,CoCo site config: compare/coco-site,SNP GPU Trustee/baremetal overrides
+overrides/values-rhoai-intel-tdx-gpu.yaml,A,site,deferred,TDX GPU profile (other hardware deferred)
+overrides/values-rhoai-platform.yaml,A,inference,moved: chart values,RHOAI components toggle
+overrides/values-rhoai-publisher.yaml,A,inference,moved: site values,Publisher toggle and storage class
+overrides/values-rhoai-qwen-bootstrap.yaml,A,platform,decision D2,Empty Trustee binding while keys are absent
+overrides/values-rhoai-qwen-trustee.yaml,A,platform,decision D2/D3,Trustee secretResources and bindings (shared input)
+overrides/values-rhoai-storage-external.yaml,A,platform,deferred,ODF subscription and object storage Application
+overrides/values-rhoai-storage-odf.yaml,A,platform,deferred,ODF subscription and object storage Application
+overrides/values-rhoai.yaml#clusterGroup.subscriptions.gpu-operator,A,site,CoCo site config: compare/coco-site,GPU operator subscription (commented out upstream)
+overrides/values-rhoai.yaml#clusterGroup.applications.nvidia-gpu,A,site,CoCo site config: compare/coco-site,Enable the stock nvidia-gpu Application
+overrides/values-rhoai.yaml#runtimeTimeouts,A,platform,decision D4,Enables the fork-only runtime timeout template
+overrides/values-rhoai.yaml#kbs.workerCount,A,site,CoCo site config (optional),Stock Trustee chart value
+overrides/values-rhoai.yaml#clusterGroup.applications.trustee,A,platform,decision D1/D2/D3,Points CoCo Trustee at the fork adapter chart
+overrides/values-rhoai.yaml#clusterGroup.applications.internal-registry,A,platform,decision D5,Internal registry Application
+overrides/values-rhoai.yaml#clusterGroup.applications.rhoai-platform,A,inference,moved: coco-inference Application,RHOAI platform Application
+overrides/values-rhoai.yaml#clusterGroup.applications.rhoai-model-publisher,A,inference,moved: coco-inference Application,Publisher Application
+overrides/values-rhoai.yaml#clusterGroup.applications.rhoai-confidential-qwen,A,inference,moved: coco-inference Application,Workload Application
+"overrides/values-rhoai.yaml#clusterGroup.applications.{hello-openshift,kbs-access-*}",A,site,kept enabled (CoCo smoke tests),Fork disabled CoCo samples
+overrides/values-snp-vcek.yaml,M,site,CoCo site config,Cached SNP VCEK collateral
+policies/image-environments/chat.json,A,inference,moved: policies/,Measured guest policy template and image environments
+policies/image-environments/helper.json,A,inference,moved: policies/,Measured guest policy template and image environments
+policies/image-environments/initializer.json,A,inference,moved: policies/,Measured guest policy template and image environments
+policies/image-environments/vllm.json,A,inference,moved: policies/,Measured guest policy template and image environments
+policies/rhoai-guest.rego.in,A,inference,moved: policies/,Measured guest policy template and image environments
+requirements-rhoai.txt,A,inference,moved: requirements.txt,Workstation Python dependencies
+scripts/rhoai-config.sh,A,inference,obsolete,Read CoCo Pattern install values; the split reads the Inference site profile
+scripts/rhoai-configure-owner.sh,A,inference,obsolete,Edited the CoCo owner repository; replaced by a separate Application and platform requests
+scripts/rhoai-demo.sh,A,inference,"replaced: scripts/lifecycle.py, scripts/preflight.py",Imperative install/verify helpers
+scripts/rhoai-enroll.sh,A,inference,moved: scripts/prepare/enroll.sh (no Vault writes),Key generation; Vault load handed to the CoCo owner
+scripts/rhoai-prepare.sh,A,inference,moved: scripts/prepare/measure.sh,Measured identity and Trustee binding request
+scripts/rhoai-reference.sh,A,inference,moved: scripts/prepare/reference.sh,GPU guest reference calculation (trusted workstation)
+scripts/rhoai-s3.sh,A,inference,deferred,S3 publication path
+sites/example/install.yaml,A,site,replaced: sites/example-snp-gpu,Fork site scaffold
+sites/example/values-qwen.yaml,A,site,replaced: sites/example-snp-gpu,Fork site scaffold
+sites/example/values-site.yaml,A,site,replaced: sites/example-snp-gpu,Fork site scaffold
+sites/example/values-trustee.yaml,A,site,replaced: sites/example-snp-gpu,Fork site scaffold
+testing/cluster-01/README.md,A,site,not imported (lab state),"Lab-specific identities, disk ids and evidence; never imported"
+testing/cluster-01/acceptance.json,A,site,not imported (lab state),"Lab-specific identities, disk ids and evidence; never imported"
+testing/cluster-01/install.yaml,A,site,not imported (lab state),"Lab-specific identities, disk ids and evidence; never imported"
+testing/cluster-01/reference-inputs.yaml,A,site,not imported (lab state),"Lab-specific identities, disk ids and evidence; never imported"
+testing/cluster-01/values-distribution.yaml,A,site,not imported (lab state),"Lab-specific identities, disk ids and evidence; never imported"
+testing/cluster-01/values-qwen.yaml,A,site,not imported (lab state),"Lab-specific identities, disk ids and evidence; never imported"
+testing/cluster-01/values-site.yaml,A,site,not imported (lab state),"Lab-specific identities, disk ids and evidence; never imported"
+testing/cluster-01/values-trustee.yaml,A,site,not imported (lab state),"Lab-specific identities, disk ids and evidence; never imported"
+testing/cluster-01/workload-overrides.yaml,A,site,not imported (lab state),"Lab-specific identities, disk ids and evidence; never imported"
+tests/rhoai/check.sh,A,inference,reference for cluster tests (docs/test-plan.md),Cluster regression and denial scripts
+tests/rhoai/check_clean_baseline.py,A,inference,reference for cluster tests (docs/test-plan.md),Cluster regression and denial scripts
+tests/rhoai/guest_policy_test.rego,A,inference,moved: tests/policy/,Guest and Trustee policy tests
+tests/rhoai/reject_unapproved_guest.sh,A,inference,reference for cluster tests (docs/test-plan.md),Cluster regression and denial scripts
+tests/rhoai/s3_cluster.sh,A,inference,deferred,S3 cluster regression
+tests/rhoai/streaming-job.yaml,A,inference,reference for cluster tests (docs/test-plan.md),Cluster regression and denial scripts
+tests/rhoai/streaming_cluster.sh,A,inference,reference for cluster tests (docs/test-plan.md),Cluster regression and denial scripts
+tests/rhoai/trustee_policy_test.rego,A,inference,moved: tests/policy/,Guest and Trustee policy tests
+tests/rhoai/verify_s3.py,A,inference,deferred,S3 cluster regression
+tests/rhoai/verify_streaming.py,A,inference,reference for cluster tests (docs/test-plan.md),Cluster regression and denial scripts
+tests/test_rhoai_clean_baseline.py,A,inference,superseded: tests/,Fork unit tests (reference/composition specific)
+tests/test_rhoai_dependencies.py,A,inference,superseded: tests/,Fork unit tests (reference/composition specific)
+tests/test_rhoai_enrollment.py,A,inference,superseded: tests/,Fork unit tests (reference/composition specific)
+tests/test_rhoai_profiles.py,A,inference,superseded: tests/,Fork unit tests (reference/composition specific)
+tests/test_rhoai_s3.py,A,inference,deferred,S3 unit tests
+tests/test_rhoai_site.py,A,inference,superseded: tests/,Fork unit tests (reference/composition specific)
+values-baremetal.yaml#clusterGroup.sharedValueFiles[rhoai site/overlays],M,platform,not needed,Composition hook loading the extension into CoCo; the split uses a separate Application
+values-global.yaml#global.options.autoApproveManualInstallPlans,M,site,not needed,Upstream auto-approval only approves CoCo subscription CSVs
+values-global.yaml#global.rhoai,M,inference,moved: sites/<site>/site.yaml,Site selection for the extension
+values-global.yaml#global.hardware.profile,M,site,CoCo site config,Hardware profile selection
+values-global.yaml#main.clusterGroupName,M,site,CoCo site config,baremetal topology
+values-global.yaml#main.git.revision,M,site,CoCo site config,Fork branch

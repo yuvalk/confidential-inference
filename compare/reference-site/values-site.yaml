@@ -1,0 +1,9 @@
+# Fully activated reference: RHOAI platform, publisher and Qwen Applications.
+clusterGroup:
+  applications:
+    rhoai-platform:
+      disabled: false
+    rhoai-model-publisher:
+      disabled: false
+    rhoai-confidential-qwen:
+      disabled: false

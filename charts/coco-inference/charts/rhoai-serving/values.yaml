@@ -1,0 +1,27 @@
+enabled: true
+# managed: this Application installs the pinned RHOAI operator and a
+#          DataScienceCluster (use only when no serving installation exists).
+# existing: reuse a compatible RHOAI/KServe installation owned elsewhere; only
+#           a read-only readiness hook is created. Never installs a controller.
+mode: managed
+# Keep the operator Subscription, OperatorGroup, Namespace and DataScienceCluster
+# when the Inference Application is removed (Argo Prune=false,Delete=false).
+retainOnRemoval: true
+# Namespace for the read-only readiness hook in existing mode.
+checkNamespace: rhoai-confidential-qwen
+existing:
+  # CSV names accepted in existing mode. KServe must be Managed and Ready.
+  allowedCSVs:
+    - rhods-operator.3.6.0-ea.2
+operator:
+  namespace: redhat-ods-operator
+  channel: beta
+  csv: rhods-operator.3.6.0-ea.2
+  catalog: redhat-operators
+  catalogNamespace: openshift-marketplace
+components:
+  enabled: true
+bootstrap:
+  # Stock Red Hat Python image; no second derivative image is needed.
+  image: registry.access.redhat.com/ubi9/python-312@sha256:56fad467cb1e41666f0028b7fd71107df0556bcc9ecfc577597858c85618f55c
+  timeoutSeconds: 1800

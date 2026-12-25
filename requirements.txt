@@ -1,0 +1,4 @@
+# Workstation dependencies (Python 3.11+).
+PyYAML==6.0.3
+# Only for scripts/prepare/reference.sh (trusted reference calculation).
+osc-veritas[snp]==0.1.3

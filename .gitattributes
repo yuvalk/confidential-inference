@@ -1,0 +1,2 @@
+# Patches keep upstream context lines verbatim, including trailing whitespace.
+*.patch -whitespace

@@ -1,0 +1,4 @@
+distribution:
+  backend: http
+# Comparison-only: render the publish Job as the split profile does.
+publish: true
